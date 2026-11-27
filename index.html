@@ -234,7 +234,7 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   </form>
   <p id="teacher-status" role="status"></p>
   <div class="report-table" id="teacher-report"></div>
-  <div class="actions"><button id="teacher-refresh" type="button" hidden>Шинэчлэх</button><button id="teacher-close" type="button">Хаах</button></div>
+  <div class="actions"><button id="teacher-clear" type="button" hidden>Хариултууд устгах</button><button id="teacher-refresh" type="button" hidden>Шинэчлэх</button><button id="teacher-close" type="button">Хаах</button></div>
 </dialog>
 <div class="status"><span id="progress-label" aria-live="polite"></span><div class="stats"><span id="xp"></span><span id="streak"></span></div></div>
 <div class="progress-track"><progress id="progress" aria-label="Даалгаврын явц"></progress></div>
@@ -326,6 +326,7 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   let responses;
   let submission;
   let teacherPin;
+  let latestReportId;
   let reportRequest = 0;
 
   async function requestApi(path, body) {
@@ -363,6 +364,8 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   teacherDialog.addEventListener("close", () => {
     reportRequest += 1;
     teacherPin = undefined;
+    latestReportId = undefined;
+    $("teacher-clear").hidden = true;
     $("teacher-form").reset();
     $("teacher-form").hidden = false;
     $("teacher-refresh").hidden = true;
@@ -374,14 +377,31 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
     loadReport($("teacher-pin").value);
   });
   $("teacher-refresh").addEventListener("click", () => loadReport(teacherPin));
+  $("teacher-clear").addEventListener("click", async () => {
+    if (!teacherPin || !latestReportId || !confirm("Тайланд харагдаж буй хариултуудыг бүрмөсөн устгах уу?")) return;
+    const request = ++reportRequest;
+    const clear = $("teacher-clear");
+    const refresh = $("teacher-refresh");
+    clear.disabled = refresh.disabled = true;
+    try {
+      await requestApi("clear-answers", { pin: teacherPin, latestId: latestReportId });
+      if (teacherDialog.open && request === reportRequest) await loadReport(teacherPin);
+    } catch {
+      if (teacherDialog.open && request === reportRequest) $("teacher-status").textContent = "Хариултуудыг устгаж чадсангүй.";
+    } finally {
+      clear.disabled = refresh.disabled = false;
+    }
+  });
 
   async function loadReport(pin) {
     const request = ++reportRequest;
     $("teacher-status").textContent = "Уншиж байна…";
     try {
-      const { rows } = await requestApi("report", { pin });
+      const { rows, latestId } = await requestApi("report", { pin });
       if (!teacherDialog.open || request !== reportRequest) return;
       teacherPin = pin;
+      latestReportId = latestId;
+      $("teacher-clear").hidden = !latestId;
       $("teacher-form").reset();
       $("teacher-form").hidden = true;
       $("teacher-refresh").hidden = false;
