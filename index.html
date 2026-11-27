@@ -319,8 +319,10 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   const nodes = new Map();
   let step, order, unlocked, hidden, opacity, solved, attempts, xp, streak, best, first, session = 0;
   let drag, audio, sound = true, frame = 0;
-  // GitHub Pages-ээс ашиглахдаа серверийн HTTPS хаягийг энд оруулна.
-  const API_BASE = "";
+  // GitHub Pages нь API ажиллуулахгүй тул зөвхөн тэр хаягаас Render рүү илгээнэ.
+  const API_BASE = location.origin === "https://orkhon1.github.io"
+    ? "https://unelgee.onrender.com"
+    : "";
   let responses;
   let submission;
   let teacherPin;
