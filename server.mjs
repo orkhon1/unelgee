@@ -21,10 +21,10 @@ try {
 
 // Нэг сервер дээр зэрэг ирсэн илгээлтийг дарааллаар нь найдвартай хадгална.
 let pendingWrite = Promise.resolve();
-function saveAnswer(entry) {
+function updateAnswers(update) {
   const write = pendingWrite.then(async () => {
-    if (rows.some(row => row.id === entry.id)) return;
-    const next = [entry, ...rows];
+    const next = update(rows);
+    if (next === rows) return;
     const temporary = dataFile + ".tmp";
     await writeFile(temporary, JSON.stringify(next), { mode: 0o600 });
     await rename(temporary, dataFile);
@@ -70,7 +70,7 @@ const server = createServer(async (request, response) => {
     response.setHeader("Access-Control-Allow-Origin", pagesOrigin);
     response.setHeader("Vary", "Origin");
   }
-  if (!["/api/answers", "/api/report"].includes(request.url)) return send(response, 404, {});
+  if (!["/api/answers", "/api/report", "/api/clear-answers"].includes(request.url)) return send(response, 404, {});
   if (request.method === "OPTIONS") {
     response.writeHead(204, { "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type" });
     response.end();
@@ -85,7 +85,7 @@ const server = createServer(async (request, response) => {
     return send(response, 400, {});
   }
 
-  if (request.url === "/api/report") {
+  if (request.url !== "/api/answers") {
     const address = request.socket.remoteAddress;
     const now = Date.now();
     for (const [ip, attempt] of failures) {
@@ -98,7 +98,21 @@ const server = createServer(async (request, response) => {
       return send(response, 401, {});
     }
     failures.delete(address);
-    return send(response, 200, { rows: rows.map(({ id, ...row }) => row) });
+    if (request.url === "/api/report") {
+      return send(response, 200, { latestId: rows[0]?.id ?? null, rows: rows.map(({ id, ...row }) => row) });
+    }
+    if (typeof input.latestId !== "string" || !/^[0-9a-f]{32}$/.test(input.latestId)) {
+      return send(response, 400, {});
+    }
+    try {
+      await updateAnswers(current => {
+        const boundary = current.findIndex(row => row.id === input.latestId);
+        return boundary < 0 ? current : current.slice(0, boundary);
+      });
+      return send(response, 200, { cleared: true });
+    } catch {
+      return send(response, 500, {});
+    }
   }
 
   const name = typeof input.name === "string" ? input.name.trim() : "";
@@ -111,7 +125,8 @@ const server = createServer(async (request, response) => {
     return send(response, 400, {});
   }
   try {
-    await saveAnswer({ id: input.id, name, group, time: new Date().toISOString(), ...grade });
+    const entry = { id: input.id, name, group, time: new Date().toISOString(), ...grade };
+    await updateAnswers(current => current.some(row => row.id === entry.id) ? current : [entry, ...current]);
     return send(response, 200, { saved: true });
   } catch (error) {
     console.error("Quiz data write failed:", error.code || error.name);
