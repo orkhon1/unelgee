@@ -1,9 +1,12 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Зургаа давхаргаар бүтээ</title>
+<title>Зургаар давхарга</title>
 <style>
 :root {
-  font: 500 100%/1.5 Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  font-size: 100%;
+  font-weight: 400;
+  line-height: 1.55;
   color-scheme: light;
   --night: #1b1145;
   --twilight: #2d1b69;
@@ -55,8 +58,8 @@ header {
   background: linear-gradient(120deg, #6532c9, #ad207e 55%, #145aa3);
   color: #fff; box-shadow: 0 14px 30px #1008287a;
 }
-header p { margin-bottom: 7px; color: #fff; font-size: .76rem; font-weight: 800; letter-spacing: .075em; }
-h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -.035em; text-shadow: 0 3px 12px #1b11456e; text-wrap: balance; }
+header p { margin-bottom: 8px; color: #fff; font-size: .75rem; font-weight: 600; letter-spacing: .04em; }
+h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.16; font-weight: 700; letter-spacing: -.018em; text-shadow: 0 2px 8px #1b114566; text-wrap: balance; }
 .header-art { position: relative; width: clamp(64px, 13vw, 125px); aspect-ratio: 1.16; margin-right: 44px; animation: drift 3s ease-in-out infinite alternate; }
 .header-art span { position: absolute; inset: 17%; border: 2px solid #ffffffae; border-radius: 17%; box-shadow: 0 7px 14px #150b4170; transform: translateY(var(--y)) rotate(45deg) skew(-9deg, -9deg) scaleY(.62); background: var(--fill); }
 .header-art span:nth-child(1) { --y: 30%; --fill: var(--primary-light); }
@@ -130,12 +133,21 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
 .order-buttons button { flex: 1; font-size: .83rem; }
 .order-buttons button:disabled { background: #393050; border-color: #675e84; color: #ccc6e5; }
 .task { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
-.task h2 { font-size: clamp(26px, 4vw, 32px); line-height: 1.15; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.task h2 { font-size: clamp(24px, 4vw, 32px); line-height: 1.22; font-weight: 700; letter-spacing: -.012em; text-wrap: pretty; }
 .task p { margin-top: 5px; }
+#teacher-open { margin-bottom: 12px; }
+#teacher-dialog { width: min(94vw, 1000px); max-height: 85vh; border: 0; border-radius: 18px; padding: clamp(14px, 3vw, 26px); color: var(--ink); }
+#teacher-dialog::backdrop { background: #140b32bb; }
+#teacher-form, #answer-form { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 8px; margin: 12px 0; }
+#teacher-form label, #answer-form label { display: grid; gap: 4px; text-align: left; }
+#teacher-form input, #answer-form input { width: 100%; min-height: 46px; padding: 8px; border: 1px solid #a391c5; border-radius: 12px; }
+.report-table { overflow: auto; }
+.report-table table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.report-table th, .report-table td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
 #task-intro { margin: 0 0 18px; padding: 0; border: 0; }
 #instruction { color: var(--muted); font-size: 16px; }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-.choices button { display: flex; gap: 10px; align-items: center; min-height: 64px; border: 1px solid #c5b5e5; border-bottom: 4px solid #ac94d7; background: #fff; color: var(--ink); text-align: left; font-size: 18px; font-weight: 600; line-height: 1.3; }
+.choices button { display: flex; gap: 10px; align-items: center; min-height: 64px; border: 1px solid #c5b5e5; border-bottom: 4px solid #ac94d7; background: #fff; color: var(--ink); text-align: left; font-size: clamp(16px, 2.5vw, 18px); font-weight: 600; line-height: 1.42; }
 .choices button:hover:enabled { transform: translateY(-3px); border-color: var(--primary); background: #faf7ff; box-shadow: 0 6px 15px #43247c26; }
 .choices button:active:enabled { transform: translateY(2px); box-shadow: none; }
 .badge { display: grid; place-items: center; flex: 0 0 35px; height: 35px; border-radius: 50%; background: var(--primary-light); color: #201041; font-weight: 800; }
@@ -156,7 +168,7 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
 .coach div { position: relative; min-width: 0; padding: 11px 13px; border: 1px solid #d2c0ef; border-radius: 16px; background: #f5eeff; }
 .coach div::after { position: absolute; top: 48%; right: -7px; width: 12px; height: 12px; transform: rotate(45deg); border-top: 1px solid #d2c0ef; border-right: 1px solid #d2c0ef; background: inherit; content: ""; }
 .coach strong { color: #5c279e; font-size: .91rem; }
-.coach p { margin: 1px 0 0; color: var(--ink); font-size: .94rem; }
+.coach p { margin: 2px 0 0; color: var(--ink); font-size: .95rem; line-height: 1.5; }
 .face { display: none; }
 .face-idle { display: block; }
 .face-idle circle { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
@@ -197,6 +209,12 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   .actions > button { flex: 1; min-height: 50px; }
   #tilt { display: grid; }
 }
+@media (max-width: 390px) {
+  header { gap: 8px; }
+  .header-art { width: 52px; margin-right: 13px; }
+  h1 { text-wrap: wrap; }
+  .stats span { padding-inline: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .choices button:enabled:hover, .choices button:enabled:active, .row.moving { transform: none; }
@@ -205,8 +223,19 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
 
 </style></head><body>
 <main>
-<header><div><p>7-Р АНГИ · МЭДЭЭЛЭЛ ЗҮЙ</p><h1>Зургаа давхаргаар бүтээ</h1></div><div class="header-art" aria-hidden="true"><span></span><span></span><span></span></div><button id="sound" type="button" aria-label="Дуу" title="Дуу" aria-pressed="true">🔊 Дуу</button></header>
-<section class="card" aria-label="Зургийн давхаргын тоглоом">
+<header><div><p>7-Р АНГИ · МЭДЭЭЛЭЛ ЗҮЙ</p><h1>Зургаар давхарга</h1></div><div class="header-art" aria-hidden="true"><span></span><span></span><span></span></div><button id="sound" type="button" aria-label="Дуу" title="Дуу" aria-pressed="true">🔊 Дуу</button></header>
+<section id="game-card" class="card" aria-label="Зургийн давхаргын тоглоом">
+<button id="teacher-open" type="button">Багш</button>
+<dialog id="teacher-dialog" aria-labelledby="teacher-title">
+  <h2 id="teacher-title">Сурагчдын хариулт</h2>
+  <form id="teacher-form">
+    <label>Багшийн код <input id="teacher-pin" type="password" inputmode="numeric" maxlength="32" required></label>
+    <button type="submit" class="primary">Нэвтрэх</button>
+  </form>
+  <p id="teacher-status" role="status"></p>
+  <div class="report-table" id="teacher-report"></div>
+  <div class="actions"><button id="teacher-refresh" type="button" hidden>Шинэчлэх</button><button id="teacher-close" type="button">Хаах</button></div>
+</dialog>
 <div class="status"><span id="progress-label" aria-live="polite"></span><div class="stats"><span id="xp"></span><span id="streak"></span></div></div>
 <div class="progress-track"><progress id="progress" aria-label="Даалгаврын явц"></progress></div>
 <ol id="steps" class="steps" aria-hidden="true"></ol>
@@ -237,7 +266,10 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   <div><strong>Давхар</strong><p id="hint" role="status"></p></div>
 </div>
 <div aria-live="polite"><p id="why" class="why" hidden></p></div><div class="actions"><button id="check" type="button" hidden>Шалгах</button><button id="next" class="primary" type="button" disabled>Дараах даалгавар →</button></div></section>
-<section id="result" class="task result" hidden><p id="stars" role="img"></p><h2 id="award" tabindex="-1"></h2><p id="summary"></p><p id="save-status" role="status"></p><div class="actions"><button id="save" class="primary" type="button">Зургаа хадгал</button><button id="restart" type="button">Дахин эхлэх</button></div></section>
+<section id="result" class="task result" hidden><p id="stars" role="img"></p><h2 id="award" tabindex="-1"></h2><p id="summary"></p>
+  <form id="answer-form"><label>Сурагчийн нэр <input id="answer-name" required maxlength="80"></label><label>Анги <input id="answer-group" required maxlength="20" placeholder="7А"></label><button type="submit" class="primary">Багшид илгээх</button></form>
+  <p id="submission-status" role="status"></p><p id="save-status" role="status"></p><div class="actions"><button id="save" class="primary" type="button">Зургаа хадгал</button><button id="restart" type="button">Дахин эхлэх</button></div>
+</section>
 </section></main><canvas id="confetti" aria-hidden="true" hidden></canvas>
 <script>
   // Даалгаврын өгөгдөл, шалгах нөхцөл болон нээгдэх давхарга.
@@ -287,6 +319,93 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   const nodes = new Map();
   let step, order, unlocked, hidden, opacity, solved, attempts, xp, streak, best, first, session = 0;
   let drag, audio, sound = true, frame = 0;
+  // GitHub Pages-ээс ашиглахдаа серверийн HTTPS хаягийг энд оруулна.
+  const API_BASE = "";
+  let responses;
+  let submission;
+  let teacherPin;
+  let reportRequest = 0;
+
+  async function requestApi(path, body) {
+    const response = await fetch(API_BASE + "/api/" + path, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    return response.json();
+  }
+
+  $("answer-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const name = $("answer-name").value.trim();
+    const group = $("answer-group").value.trim();
+    if (!name || !group || !submission) return;
+    const button = form.querySelector("button");
+    button.disabled = $("restart").disabled = true;
+    $("submission-status").textContent = "Хариултыг илгээж байна…";
+    try {
+      await requestApi("answers", { ...submission, name, group });
+      form.hidden = true;
+      $("submission-status").textContent = "Хариултыг багшид илгээлээ.";
+    } catch {
+      $("submission-status").textContent = "Хариулт хадгалагдсангүй. Дахин илгээнэ үү.";
+    } finally {
+      button.disabled = $("restart").disabled = false;
+    }
+  });
+
+  const teacherDialog = $("teacher-dialog");
+  $("teacher-open").addEventListener("click", () => teacherDialog.showModal());
+  $("teacher-close").addEventListener("click", () => teacherDialog.close());
+  teacherDialog.addEventListener("close", () => {
+    reportRequest += 1;
+    teacherPin = undefined;
+    $("teacher-form").reset();
+    $("teacher-form").hidden = false;
+    $("teacher-refresh").hidden = true;
+    $("teacher-report").replaceChildren();
+    $("teacher-status").textContent = "";
+  });
+  $("teacher-form").addEventListener("submit", event => {
+    event.preventDefault();
+    loadReport($("teacher-pin").value);
+  });
+  $("teacher-refresh").addEventListener("click", () => loadReport(teacherPin));
+
+  async function loadReport(pin) {
+    const request = ++reportRequest;
+    $("teacher-status").textContent = "Уншиж байна…";
+    try {
+      const { rows } = await requestApi("report", { pin });
+      if (!teacherDialog.open || request !== reportRequest) return;
+      teacherPin = pin;
+      $("teacher-form").reset();
+      $("teacher-form").hidden = true;
+      $("teacher-refresh").hidden = false;
+      $("teacher-status").textContent = rows.length ? rows.length + " илгээлт" : "Одоогоор хариулт ирээгүй байна.";
+      const table = document.createElement("table");
+      const heading = table.createTHead().insertRow();
+      for (const title of ["Сурагч", "Анги", "Цаг", "1. Сонголт", "2. Дараалал", "3. Нүд", "4. Харагдац", "XP"]) {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = title;
+        heading.append(cell);
+      }
+      const tbody = table.createTBody();
+      for (const row of rows) {
+        const time = new Date(row.time).toLocaleString("mn-MN", { timeZone: "Asia/Ulaanbaatar" });
+        const cells = tbody.insertRow();
+        for (const value of [row.name, row.group, time, ...row.labels, row.xp]) cells.insertCell().textContent = value;
+      }
+      $("teacher-report").replaceChildren(...(rows.length ? [table] : []));
+    } catch (error) {
+      if (!teacherDialog.open || request !== reportRequest) return;
+      $("teacher-status").textContent = error.message === "401" ? "Багшийн код буруу байна."
+        : error.message === "429" ? "Олон удаа буруу оролдлоо. Түр хүлээгээд дахин оролдоно уу."
+        : "Тайланг уншиж чадсангүй. Дахин оролдоно уу.";
+    }
+  }
 
   for (const [id, layer] of Object.entries(art)) {
     const group = svg("g");
@@ -377,6 +496,7 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
 
   function toggleEye(id) {
     if (solved || tasks[step]?.type !== "eye") return;
+    if (!responses[step].includes(id)) responses[step].push(id);
     if (id === tasks[step].target) {
       hidden = new Set([id]);
       succeed();
@@ -520,6 +640,8 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
   $("check").addEventListener("click", () => {
     const task = tasks[step];
     if (solved || !task) return;
+    const response = task.type === "order" ? order.join(",") : opacity;
+    if (!responses[step].includes(response)) responses[step].push(response);
     const correct = task.type === "order"
       ? task.expected.every((id, index) => order[index] === id)
       : opacity >= task.min && opacity <= task.max;
@@ -550,6 +672,7 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
       choice.textContent = "АБВГ"[index] + ". " + label;
       choice.addEventListener("click", () => {
         if (solved) return;
+        responses[step].push(index);
         if (index === task.correct) {
           choice.classList.add("right");
           for (const button of $("choices").children) button.disabled = true;
@@ -669,6 +792,9 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
     renderPanel();
     $("award").focus();
     celebrate();
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), value => value.toString(16).padStart(2, "0")).join("");
+    submission = { id, responses };
+    $("answer-form").hidden = false;
   }
   $("next").addEventListener("click", () => {
     if (!solved || step >= tasks.length) return;
@@ -731,6 +857,9 @@ progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(
     unlocked = new Set();
     hidden = new Set();
     opacity = 100;
+    responses = tasks.map(() => []);
+    submission = null;
+    $("submission-status").textContent = "";
     $("opacity").value = "100";
     $("opacity-value").value = "100%";
     $("save").disabled = false;
